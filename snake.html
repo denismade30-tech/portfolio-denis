@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Snake — Portfolio Siswa SMK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span>Denis</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Buka menu navigasi"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <ul id="primary-nav" class="nav-menu" data-nav-menu>
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link" href="skills.html">Skills</a></li>
+        <li><a class="nav-link" href="projects.html">Projects</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+        <li><a class="nav-link nav-link--game is-active" href="snake.html" aria-current="page">Snake</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="page-header">
+      <span class="eyebrow">05 / Mini-Game</span>
+      <h1 class="page-title">Game Snake Sederhana</h1>
+      <p class="page-lead">
+        Latihan logika JavaScript menggunakan HTML5 Canvas. Gunakan tombol panah / WASD di keyboard atau tombol arah di layar pada HP dan tablet.
+      </p>
+    </header>
+
+    <section class="snake-layout" aria-label="Area permainan Snake">
+      <!-- Papan Permainan -->
+      <div class="card snake-board-card">
+        <div class="snake-hud" aria-live="polite">
+          <div class="snake-stat">
+            <span class="snake-stat-label">Skor</span>
+            <span id="snake-score" class="snake-stat-value">0</span>
+          </div>
+          <div class="snake-stat">
+            <span class="snake-stat-label">Skor Tertinggi</span>
+            <span id="snake-high-score" class="snake-stat-value">0</span>
+          </div>
+          <div class="snake-stat">
+            <span class="snake-stat-label">Status</span>
+            <span id="snake-status" class="snake-stat-value">Siap</span>
+          </div>
+        </div>
+
+        <div class="snake-canvas-wrap">
+          <canvas
+            id="snake-canvas"
+            width="400"
+            height="400"
+            aria-label="Papan permainan Snake"
+          ></canvas>
+
+          <div id="snake-overlay" class="snake-overlay">
+            <h2 id="snake-overlay-title" class="snake-overlay-title">Siap Bermain?</h2>
+            <p id="snake-overlay-desc" class="snake-overlay-desc">
+              Makan titik merah untuk menambah skor dan hindari menabrak dinding atau tubuh ular sendiri.
+            </p>
+            <button id="snake-overlay-btn" type="button" class="btn btn-primary">
+              Mulai Game
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Kontrol & Panduan -->
+      <aside class="snake-panel">
+        <div class="card snake-board-card">
+          <h2 class="skill-card-title">Kontrol Permainan</h2>
+
+          <div class="snake-controls-row">
+            <button id="snake-toggle-btn" type="button" class="btn btn-primary">
+              Mulai
+            </button>
+            <button id="snake-restart-btn" type="button" class="btn btn-outline">
+              Restart
+            </button>
+          </div>
+
+          <div class="snake-speed-group">
+            <label for="snake-speed" class="snake-label">Kecepatan</label>
+            <select id="snake-speed" class="snake-select">
+              <option value="160">Santai</option>
+              <option value="120" selected>Normal</option>
+              <option value="85">Cepat</option>
+            </select>
+          </div>
+
+          <div>
+            <span class="snake-label">Tombol Arah (HP / Tablet / Klik)</span>
+            <div class="dpad" role="group" aria-label="Tombol arah permainan">
+              <button type="button" class="dpad-btn dpad-up" data-direction="UP" aria-label="Arah atas">&uarr;</button>
+              <button type="button" class="dpad-btn dpad-left" data-direction="LEFT" aria-label="Arah kiri">&larr;</button>
+              <button type="button" class="dpad-btn dpad-down" data-direction="DOWN" aria-label="Arah bawah">&darr;</button>
+              <button type="button" class="dpad-btn dpad-right" data-direction="RIGHT" aria-label="Arah kanan">&rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="skill-card-title">Cara Bermain</h2>
+          <ul class="snake-guide-list">
+            <li><span class="snake-kbd">&uarr; &darr; &larr; &rarr;</span> atau <span class="snake-kbd">W A S D</span> untuk mengarahkan ular.</li>
+            <li><span class="snake-kbd">Spasi</span> untuk jeda atau melanjutkan permainan.</li>
+            <li><span class="snake-kbd">R</span> untuk memulai ulang permainan dari awal.</li>
+            <li>Halaman tidak akan tergulir saat tombol panah dipakai bermain.</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">&copy; 2026 Denis. Dibuat dengan HTML, CSS, dan JavaScript.</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/snake.js"></script>
+</body>
+</html>

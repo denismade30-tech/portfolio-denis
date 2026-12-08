@@ -1,0 +1,21 @@
+# File sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Environment & file sensitif
+.env
+.env.*
+
+# Dependency & hasil build (jika suatu saat ditambahkan)
+node_modules/
+dist/
+build/
+
+# Log atau file sementara
+*.log
+*.tmp

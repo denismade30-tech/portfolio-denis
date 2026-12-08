@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Denis Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span>Denis</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Buka menu navigasi"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <ul id="primary-nav" class="nav-menu" data-nav-menu>
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link" href="skills.html">Skills</a></li>
+        <li><a class="nav-link is-active" href="projects.html" aria-current="page">Projects</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+        <li><a class="nav-link nav-link--game" href="snake.html">Snake</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="page-header">
+      <span class="eyebrow">03 / Hasil Belajar</span>
+      <h1 class="page-title">Proyek &amp; Karya Website</h1>
+      <p class="page-lead">
+        Kumpulan hasil belajar dan proyek web yang saya kembangkan sebagai siswa Rekayasa Perangkat Lunak di SMK TI Bali Global Denpasar.
+      </p>
+    </header>
+
+    <!-- Proyek Utama: Website Portofolio Ini -->
+    <article class="card project-featured" aria-labelledby="featured-project-title">
+      <div class="project-showcase" aria-hidden="true">
+        <div class="mock-browser">
+          <div class="mock-browser-bar">
+            <div class="mock-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="mock-url">Denis &middot; portfolio</span>
+          </div>
+          <div class="mock-screen">
+            <div>
+              <span class="mock-brand">Siswa SMK &middot; RPL</span>
+              <h2 class="mock-title">Halo, Saya Denis</h2>
+              <p class="mock-sub">
+                Website portofolio pribadi dengan desain gelap minimalis, navigasi responsif, dan mini-game Snake.
+              </p>
+            </div>
+            <div class="mock-mini-card">
+              <strong>I Made Denis Sastra Wiguna</strong>
+              <span>SMK TI Bali Global Denpasar</span>
+              <span>HTML5 &middot; CSS3 &middot; JavaScript</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-featured-body">
+        <ul class="tag-list" aria-label="Teknologi proyek">
+          <li class="tag tag--accent">HTML5 / CSS3</li>
+          <li class="tag tag--accent">JavaScript</li>
+          <li class="tag">Responsive Design</li>
+        </ul>
+
+        <h2 id="featured-project-title" class="project-title">Personal Portfolio Website</h2>
+        <p class="project-desc">
+          Website profil pribadi yang saya bangun untuk menampilkan identitas profesional, daftar keahlian, dokumentasi hasil belajar, kontak email serta media sosial tanpa nomor telepon, dan fitur tambahan game Snake.
+        </p>
+
+        <div class="project-actions">
+          <!-- Setelah deploy ke Vercel atau Cloudflare Pages, ganti href="index.html" dengan URL live website kamu -->
+          <a class="btn btn-primary btn-sm" href="index.html">Buka Website &rarr;</a>
+          <a
+            class="btn btn-outline btn-sm"
+            href="https://github.com/denismade30-tech"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub &nearr;
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Proyek Tambahan -->
+    <article class="card project-card">
+      <ul class="tag-list" aria-label="Teknologi proyek">
+        <li class="tag">HTML5 Canvas</li>
+        <li class="tag">JavaScript</li>
+        <li class="tag">localStorage</li>
+      </ul>
+      <h2 class="project-title">Mini-Game Snake Sederhana</h2>
+      <p class="project-desc">
+        Permainan Snake interaktif yang terintegrasi langsung di website ini, mendukung kontrol keyboard (Panah/WASD) dan tombol sentuh D-Pad untuk HP.
+      </p>
+      <div class="project-actions">
+        <a class="btn btn-primary btn-sm" href="snake.html">Mainkan Game &rarr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">&copy; 2026 Denis. Dibuat dengan HTML, CSS, dan JavaScript.</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
